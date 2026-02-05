@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bee My Valentine 💖</title>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #ffd6e8, #ffeaf4);
+      font-family: 'Baloo 2', cursive;
+      overflow: hidden;
+      padding: 20px;
+    }
+
+    .container {
+      text-align: center;
+      background: rgba(255, 255, 255, 0.7);
+      padding: 40px 30px;
+      border-radius: 35px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+      max-width: 600px;
+      width: 100%;
+      position: relative;
+      z-index: 2;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      color: #ff4d88;
+      margin-bottom: 35px;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      position: relative;
+      height: 80px;
+    }
+
+    button {
+      font-family: 'Baloo 2', cursive;
+      font-size: 1.4rem;
+      padding: 14px 36px;
+      border-radius: 50px;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      position: relative;
+    }
+
+    button:hover {
+      transform: scale(1.08);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+    }
+
+    .yes {
+      background: #ff85b3;
+      color: white;
+    }
+
+    .no {
+      background: #ffd1e1;
+      color: #ff4d88;
+      position: absolute;
+    }
+
+    /* Bee */
+    .bee {
+      position: absolute;
+      top: 15%;
+      left: -120px;
+      width: 80px;
+      animation: fly 14s linear infinite;
+      z-index: 1;
+    }
+
+    @keyframes fly {
+      0% { transform: translateX(-150px) translateY(0) rotate(0deg); }
+      25% { transform: translateX(30vw) translateY(-60px) rotate(10deg); }
+      50% { transform: translateX(60vw) translateY(40px) rotate(-10deg); }
+      75% { transform: translateX(90vw) translateY(-20px) rotate(5deg); }
+      100% { transform: translateX(110vw) translateY(0) rotate(0deg); }
+    }
+
+    .bee-body {
+      width: 80px;
+      height: 50px;
+      background: repeating-linear-gradient(
+        90deg,
+        #ffcc00,
+        #ffcc00 10px,
+        #000 10px,
+        #000 20px
+      );
+      border-radius: 50px;
+      position: relative;
+    }
+
+    .bee-body::before,
+    .bee-body::after {
+      content: '';
+      position: absolute;
+      top: -15px;
+      width: 30px;
+      height: 30px;
+      background: rgba(255,255,255,0.7);
+      border-radius: 50%;
+    }
+
+    .bee-body::before { left: 10px; }
+    .bee-body::after { right: 10px; }
+
+    .bee-face {
+      position: absolute;
+      left: -10px;
+      top: 18px;
+      width: 12px;
+      height: 12px;
+      background: #000;
+      border-radius: 50%;
+    }
+
+    .bee-face::after {
+      content: '';
+      position: absolute;
+      left: 18px;
+      width: 12px;
+      height: 12px;
+      background: #000;
+      border-radius: 50%;
+    }
+
+    @media (max-width: 480px) {
+      .buttons { height: 120px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bee">
+    <div class="bee-body">
+      <div class="bee-face"></div>
+    </div>
+  </div>
+
+  <div class="container">
+    <h1>Cowboy, Will You Bee My Valentine? 🐝💘</h1>
+    <div class="buttons" id="buttonArea">
+      <button class="yes" onclick="yesClick()">Yes</button>
+      <button class="no" id="noBtn" style="left: 220px; top: 0;">No</button>
+    </div>
+  </div>
+
+  <script>
+    function yesClick() {
+      alert("YAYYYY great answer. Muah 🥰. Can't wait to see you in NYC!!!");
+    }
+
+    const noBtn = document.getElementById('noBtn');
+    const area = document.getElementById('buttonArea');
+
+    function moveNoButton() {
+      const areaRect = area.getBoundingClientRect();
+      const btnRect = noBtn.getBoundingClientRect();
+
+      const maxX = areaRect.width - btnRect.width;
+      const maxY = areaRect.height - btnRect.height;
+
+      const x = Math.random() * maxX;
+      const y = Math.random() * maxY;
+
+      noBtn.style.left = x + 'px';
+      noBtn.style.top = y + 'px';
+    }
+
+    noBtn.addEventListener('mouseenter', moveNoButton);
+    noBtn.addEventListener('touchstart', moveNoButton);
+  </script>
+</body>
+</html>
